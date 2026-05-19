@@ -1,0 +1,42 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.CesarModel
+@{
+    ViewData["Title"] = "Cifrado César";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <h2 class="text-center mb-4">Cifrado César</h2>
+
+    <form method="post" class="border p-4 rounded bg-light">
+        <div class="mb-3">
+            <label asp-for="Mensaje" class="form-label fw-bold">Mensaje:</label>
+            <input type="text" asp-for="Mensaje" class="form-control" placeholder="Ej. ALEA IACTA EST" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="N" class="form-label fw-bold">Desplazamiento (n):</label>
+            <input type="number" min="0" asp-for="N" class="form-control" value="3" required />
+        </div>
+
+        <div class="mb-3 text-center">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Accion" value="codificar" id="radioCod" checked>
+                <label class="form-check-label" for="radioCod">Codificar</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Accion" value="decodificar" id="radioDec">
+                <label class="form-check-label" for="radioDec">Decodificar</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Procesar</button>
+    </form>
+
+    @if (Model.MostrarResultado)
+    {
+        <div class="mt-4 p-3 border rounded text-center bg-white shadow-sm">
+            <h5 class="text-muted">Resultado (@Model.Accion):</h5>
+            <p class="fs-3 fw-bold text-danger mb-0">@Model.Resultado</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,63 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.AlgebraModel
+@{
+    ViewData["Title"] = "Expresión Álgebra";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <h2 class="text-center mb-4">Binomio de Newton</h2>
+
+    <form method="post" class="border p-4 rounded bg-light">
+        <p class="text-muted text-center small">Expresión a evaluar: $(ax + by)^n$</p>
+        
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="A" class="form-label fw-bold">Valor de a:</label>
+                <input type="number" step="any" asp-for="A" class="form-control" required />
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="B" class="form-label fw-bold">Valor de b:</label>
+                <input type="number" step="any" asp-for="B" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="X" class="form-label fw-bold">Valor de x:</label>
+                <input type="number" step="any" asp-for="X" class="form-control" required />
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Y" class="form-label fw-bold">Valor de y:</label>
+                <input type="number" step="any" asp-for="Y" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="N" class="form-label fw-bold">Potencia (n):</label>
+            <input type="number" min="0" asp-for="N" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Calcular Expresión</button>
+    </form>
+
+    @if (Model.MostrarResultado)
+    {
+        <div class="mt-4 p-3 border rounded bg-white shadow-sm">
+            <h5 class="text-muted text-center mb-3">Calculando resultados:</h5>
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var paso in Model.HistorialPasos)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Para <strong>k = @paso.K</strong></span>
+                        <span class="badge bg-secondary rounded-pill fs-6">@paso.Valor</span>
+                    </li>
+                }
+            </ul>
+
+            <div class="text-center border-top pt-2">
+                <h5 class="text-muted mb-1">Resultado Final:</h5>
+                <p class="fs-2 fw-bold text-success mb-0">@Model.ResultadoTotal</p>
+            </div>
+        </div>
+    }
+</div>

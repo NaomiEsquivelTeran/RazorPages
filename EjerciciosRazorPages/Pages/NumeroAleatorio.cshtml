@@ -1,0 +1,63 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.NumeroAleatorioModel
+@{
+    ViewData["Title"] = "Programa 4 - Estadísticas";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2 class="text-center mb-4">Arreglos y Estadísticas</h2>
+
+    <div class="border p-4 rounded bg-light text-center">
+        <p class="text-muted small">Haz clic abajo para generar 20 números aleatorios (0 a 100) y calcular sus métricas.</p>
+        <form method="post">
+            <button type="submit" class="btn btn-primary btn-lg px-5">Generar y Calcular</button>
+        </form>
+    </div>
+
+    @if (Model.MostrarResultados)
+    {
+        <div class="mt-4 p-4 border rounded bg-white shadow-sm">
+            
+            <h5 class="text-secondary fw-bold mb-2">Arreglo Aleatorio:</h5>
+            <div class="d-flex flex-wrap gap-1 justify-content-center mb-4 font-monospace fw-bold">
+                @foreach (var num in Model.ArregloOriginal)
+                {
+                    <span class="border p-2 bg-light rounded text-center" style="min-width: 42px;">@num</span>
+                }
+            </div>
+
+            <h5 class="text-secondary fw-bold mb-2">Arreglo Ordenado:</h5>
+            <div class="d-flex flex-wrap gap-1 justify-content-center mb-4 font-monospace text-muted">
+                @foreach (var num in Model.ArregloOrdenado)
+                {
+                    <span class="border p-2 bg-white rounded text-center" style="min-width: 42px;">@num</span>
+                }
+            </div>
+
+            <hr />
+            
+            <h5 class="text-center text-dark mb-3 fw-bold">Resultados Obtenidos</h5>
+            <table class="table table-bordered table-striped text-center align-middle m-0">
+                <tbody>
+                    <tr>
+                        <td class="text-start ps-3 fw-bold w-50">Suma total del arreglo:</td>
+                        <td class="fs-5 fw-bold text-dark">@Model.Suma</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start ps-3 fw-bold">Media aritmética (Promedio):</td>
+                        <td class="fs-5 fw-bold text-dark">@Model.Promedio</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start ps-3 fw-bold">Moda:</td>
+                        <td class="fs-5 fw-bold text-danger">@Model.Moda</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start ps-3 fw-bold">Mediana (Número medio):</td>
+                        <td class="fs-5 fw-bold text-success">@Model.Mediana</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    }
+</div>
